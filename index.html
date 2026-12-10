@@ -107,7 +107,7 @@ html[lang='hi'] #scanner .eyebrow{letter-spacing:0}
 <script>
 let L=localStorage.getItem('qae_lang')||'en',stream=null,timer=null,answers={},qIndex=0;
 const $=id=>document.getElementById(id);
-function setLang(l){L=l;localStorage.setItem('qae_lang',l);$('enBtn').classList.toggle('on',l==='en');$('hiBtn').classList.toggle('on',l==='hi');$('devBtn').classList.toggle('on',l==='dev');applyLanguage()}
+function setLang(l){L=l;localStorage.setItem('qae_lang',l);$('enBtn').classList.toggle('on',l==='en');$('hiBtn').classList.toggle('on',l==='hi');$('devBtn').classList.toggle('on',l==='dev');applyLanguage();if(answers.qaeProfileId&&$('result').classList.contains('show'))renderAssessmentResult()}
 function resetFlow(){$('cam').style.display='';$('scanbody').style.display='block';$('assessment').classList.remove('show');$('questions').style.display='block';$('result').classList.remove('show');if($('sigilpanel'))$('sigilpanel').classList.remove('show');if($('neopanel'))$('neopanel').classList.remove('show');if($('mantrapanel'))$('mantrapanel').classList.remove('show');$('done').style.display='none';$('allow').style.display='inline-block';$('start').style.display='none';$('start').disabled=false;$('ph').style.display='grid';$('bar').style.width='0';$('status').textContent='Allow front-camera access to begin.';answers={};qIndex=0;document.querySelectorAll('.qstep').forEach((x,i)=>x.classList.toggle('active',i===0));document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'))}
 function openScan(){
  try{
@@ -141,7 +141,8 @@ async function cameraOn(){try{stream=await navigator.mediaDevices.getUserMedia({
 function scanNow(){if(!stream){cameraOn();return}let p=0;$('bar').style.width='0';$('done').style.display='none';$('cam').classList.add('scanning');$('start').disabled=true;clearInterval(timer);timer=setInterval(()=>{p+=5;$('bar').style.width=p+'%';if(p>=100){clearInterval(timer);$('cam').classList.remove('scanning');$('start').disabled=false;$('done').style.display='block';$('status').textContent='Scan experience complete.'}},250)}
 function beginAssessment(){stopCam();$('cam').style.display='none';$('scanbody').style.display='none';$('assessment').classList.add('show')}
 function pick(k,v,e){answers[k]=v;e.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');setTimeout(()=>{let q=document.querySelectorAll('.qstep');if(qIndex<q.length-1){q[qIndex].classList.remove('active');qIndex++;q[qIndex].classList.add('active')}},180)}
-function makeResult(){profileKey();answers.name=$('qname').value.trim();answers.progress=$('qprogress').value.trim();localStorage.setItem('qae_profile',JSON.stringify(answers));$('questions').style.display='none';$('result').classList.add('show');$('qaePremiumOffer').style.display=qaeVerifiedPremium()?'none':'block';$('rtitle').textContent=(answers.name?answers.name+"'s":"Your")+' Personal Intention Profile';$('rfocus').textContent=answers.focus||'';$('rmode').textContent=answers.mode||'';$('rintent').textContent=answers.intention||'';$('rpractice').textContent=answers.practice||'';$('rtext').textContent='Your reflection points toward '+answers.focus+'. With '+answers.intention+' as your chosen intention, focus on a small repeatable practice rather than an instant result.'+(answers.progress?' Your marker of progress: “'+answers.progress+'”':'');let p={Meditation:'Sit quietly, breathe naturally for 2 minutes, then hold your intention in mind for 5 minutes.',Mantra:'Choose a short meaningful mantra or affirmation and repeat it slowly for 5–10 minutes.',Breathwork:'Use gentle slow breathing for 5 minutes, then spend 2 minutes reflecting on your intention.',Journaling:'Write one page about your intention, one obstacle, and one small action for today.',New:'Begin with 3 minutes of slow breathing and 3 minutes of quiet reflection on your intention.'};$('rpracticeText').textContent=p[answers.practice]||p.New;
+function makeResult(){profileKey();answers.name=$('qname').value.trim();answers.progress=$('qprogress').value.trim();localStorage.setItem('qae_profile',JSON.stringify(answers));renderAssessmentResult();}
+function renderAssessmentResult(){if(!answers.qaeProfileId)return;$('questions').style.display='none';$('result').classList.add('show');$('qaePremiumOffer').style.display=qaeVerifiedPremium()?'none':'block';$('rtitle').textContent=(answers.name?answers.name+"'s":"Your")+' Personal Intention Profile';$('rfocus').textContent=answers.focus||'';$('rmode').textContent=answers.mode||'';$('rintent').textContent=answers.intention||'';$('rpractice').textContent=answers.practice||'';$('rtext').textContent='Your reflection points toward '+answers.focus+'. With '+answers.intention+' as your chosen intention, focus on a small repeatable practice rather than an instant result.'+(answers.progress?' Your marker of progress: “'+answers.progress+'”':'');let p={Meditation:'Sit quietly, breathe naturally for 2 minutes, then hold your intention in mind for 5 minutes.',Mantra:'Choose a short meaningful mantra or affirmation and repeat it slowly for 5–10 minutes.',Breathwork:'Use gentle slow breathing for 5 minutes, then spend 2 minutes reflecting on your intention.',Journaling:'Write one page about your intention, one obstacle, and one small action for today.',New:'Begin with 3 minutes of slow breathing and 3 minutes of quiet reflection on your intention.'};$('rpracticeText').textContent=p[answers.practice]||p.New;
 if(L==='dev'){const t=x=>hindiTranslations[x]||x;$('rtitle').textContent=(answers.name?answers.name+' — ':'')+'व्यक्तिगत संकल्प प्रोफ़ाइल';$('rtext').textContent='आपके उत्तरों के अनुसार आपकी प्राथमिकता '+t(answers.focus)+' है। अपने संकल्प '+t(answers.intention)+' के लिए छोटे नियमित अभ्यास पर ध्यान दें।'+(answers.progress?' आपकी चुनी हुई प्रगति: “'+answers.progress+'”':'');}applyLanguage()}
 
 function hashText(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
@@ -260,15 +261,7 @@ function resumeSavedJourney(){if(!qaeVerifiedPremium()){showPassportOffer();retu
   openScan();
   beginAssessment();
   answers=p;
-  $('questions').style.display='none';
-  $('result').classList.add('show');
-  $('rtitle').textContent=(p.name?p.name+"'s":'Your')+' Personal Intention Profile';
-  $('rfocus').textContent=p.focus||'';
-  $('rmode').textContent=p.mode||'';
-  $('rintent').textContent=p.intention||'';
-  $('rpractice').textContent=p.practice||'';
-  $('rtext').textContent='Continue your personal reflective wellness journey.';
-  $('rpracticeText').textContent='Use your Neo-Mantra, Neo-Yantra and gentle daily practice.';
+  renderAssessmentResult();
   createSigil();
   createNeoYantra();
   createPersonalMantra();
@@ -278,11 +271,11 @@ function resumeSavedJourney(){if(!qaeVerifiedPremium()){showPassportOffer();retu
 function showResumeAction(){
  try{
   const p=JSON.parse(localStorage.getItem('qae_profile')||'null');
-  if(!p||!p.qaeProfileId)return;
+  if(!p||!p.qaeProfileId||!localStorage.getItem('qae_passport_access_v1'))return;
   const b=document.createElement('button');
   b.className='btn';b.textContent='RESUME MY 21-DAY JOURNEY';
   b.style.cssText='position:fixed;bottom:18px;right:12px;z-index:9999;max-width:calc(100vw - 24px);font-size:12px;box-shadow:0 8px 28px #000a';
-  b.onclick=resumeSavedJourney;document.body.appendChild(b);
+  b.onclick=qaeOpenVerifiedJourney;document.body.appendChild(b);
  }catch(e){}
 }
 
@@ -476,7 +469,8 @@ function showPassportOffer(){
  if(qaeVerifiedPremium()||qaeSavedToken()){qaeOpenVerifiedJourney();return;}
  let saved=null;try{saved=JSON.parse(localStorage.getItem('qae_profile')||'null')}catch(e){}
  if(!answers.qaeProfileId&&!saved?.qaeProfileId){openScan();return;}
- if(!answers.qaeProfileId&&saved?.qaeProfileId){answers=saved;$('questions').style.display='none';}
+ if(!answers.qaeProfileId&&saved?.qaeProfileId){answers=saved;}
+ renderAssessmentResult();
  const offer=document.getElementById('qaePremiumOffer');
  const panel=document.getElementById('scanner');
  if(panel)panel.classList.add('open');
