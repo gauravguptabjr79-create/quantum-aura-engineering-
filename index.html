@@ -96,7 +96,7 @@ html[lang='hi'] #scanner .eyebrow{letter-spacing:0}
 <section><div class="wrap integrate"><div><div class="eyebrow">21-DAY INTEGRATION™</div><h2>Turn intention into a daily practice.</h2><p class="muted">Combine your intention, mantra, breathwork or meditation and Neo-Yantra™ as a visual anchor.</p></div><div class="days"><div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day">6</div><div class="day">7</div><div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day">13</div><div class="day">14</div><div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day">20</div><div class="day">21</div></div></div></section>
 <section id="faq"><div class="wrap"><div class="head"><div class="eyebrow">FAQ</div><h2>Clear answers before you begin.</h2></div><div class="faq"><details><summary>What is the Aura Assessment?</summary><p class="muted">A questionnaire about your priorities, current feelings and chosen intention. No camera or energy measurement is needed.</p></details><details><summary>What is a Neo-Yantra™?</summary><p class="muted">Our brand term for personalised sacred-geometry-inspired digital artwork created around a chosen intention and Personal Sigil™.</p></details><details><summary>Is this medical or psychological treatment?</summary><p class="muted">No. It is a spiritual-wellness and reflective practice and is not a diagnosis, treatment or substitute for qualified healthcare.</p></details></div></div></section>
 <section><div class="wrap final"><div class="eyebrow">BEGIN YOUR PERSONAL JOURNEY</div><h2>Begin with an intention, wherever you are.</h2><p class="muted">Start your free reflection assessment. Explore your personal visual anchor and a gentle daily practice at your own pace.</p><button class="btn" onclick="openScan();return false;" type="button">START AURA ASSESSMENT</button></div></section>
-<section id="qae-account" style="scroll-margin-top:100px"><div class="wrap"><div class="card" style="max-width:640px;margin:auto;padding:24px;text-align:center"><h2>Your personal account</h2><p class="muted">Sign in with your email from anywhere in the world. You can explore the free assessment without an account.</p><div id="qaeSignedOut"><form id="qaeEmailSend" style="text-align:left"><label for="qaeEmail">Email address</label><input id="qaeEmail" class="field" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" style="font-size:16px"><button id="qaeSendEmail" class="btn" type="submit" disabled style="width:100%">CONTINUE WITH EMAIL</button></form><form id="qaeEmailVerify" hidden style="text-align:left;margin-top:14px"><label for="qaeEmailOtp">Email verification code (if received)</label><input id="qaeEmailOtp" class="field" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" required style="font-size:16px"><button id="qaeVerifyEmail" class="btn" type="submit">VERIFY EMAIL CODE</button><button id="qaeChangeEmail" class="btn ghost" type="button">CHANGE EMAIL</button></form><details id="qaePasswordLogin" style="margin-top:16px;text-align:left"><summary style="cursor:pointer">Sign in with password (existing account)</summary><form id="qaePasswordForm" style="margin-top:12px"><label for="qaePasswordEmail">Email address</label><input id="qaePasswordEmail" class="field" type="email" autocomplete="username" maxlength="254" required style="font-size:16px"><label for="qaePasswordValue">Password</label><input id="qaePasswordValue" class="field" type="password" autocomplete="current-password" required style="font-size:16px"><button id="qaePasswordSubmit" class="btn ghost" type="submit" disabled> SIGN IN WITH PASSWORD </button></form></details><details id="qaeIndiaLogin" style="margin-top:20px;text-align:left"><summary style="cursor:pointer">India mobile sign-in (optional)</summary><form id="qaeSmsSend" hidden style="text-align:left"><label for="qaePhone">Mobile number (+91)</label><input id="qaePhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" required placeholder="10-digit mobile number" style="display:block;width:100%;padding:12px;margin:10px 0;background:#141d36;color:#f3efff;border:1px solid #8a80ba;border-radius:10px;font-size:16px"><button id="qaeSendOtp" class="btn" type="submit" disabled style="width:100%">SEND OTP</button></form><form id="qaeSmsVerify" hidden style="text-align:left;margin-top:15px"><label for="qaeOtp">6-digit SMS code</label><input id="qaeOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required style="display:block;width:100%;padding:12px;margin:10px 0"><button class="btn" type="submit" id="qaeVerifyOtp">VERIFY &amp; LOGIN</button><button class="btn ghost" type="button" id="qaeChangePhone" style="margin-top:8px">CHANGE NUMBER</button></form><p class="muted" id="qaeSmsNotice">India mobile sign-in is currently limited to testing. Please use email.</p></details></div><div id="qaeSignedIn" hidden><p id="qaeAccountEmail" style="overflow-wrap:anywhere"></p><div style="margin:18px 0"><button id="qaeCloudLoad" type="button" class="btn ghost">MY SAVED ASSESSMENT</button><div id="qaeCloudCard" hidden style="text-align:left;padding:14px;border:1px solid #8a80ba55;border-radius:12px;margin-top:14px"><p><strong>FOCUS AREA</strong><br><span id="qaeCloudFocus"></span></p><p><strong>CURRENT MODE</strong><br><span id="qaeCloudMode"></span></p><p><strong>CORE INTENTION</strong><br><span id="qaeCloudIntention"></span></p><p><strong>PRACTICE ANCHOR</strong><br><span id="qaeCloudPractice"></span></p><button type="button" id="qaeCloudDelete" class="btn ghost">DELETE SAVED ASSESSMENT</button></div><p id="qaeCloudStatus" role="status" aria-live="polite" class="muted"></p></div><div class="card" style="padding:16px;margin:16px 0"><h3>21-day journey cloud backup</h3><p class="muted">Save completed days and four assessment choices to your account. Private notes, names and payment tokens are not uploaded. Restoring progress does not unlock paid features.</p><div class="neoactions"><button id="qaeJourneyBackup" class="btn" type="button">BACK UP MY PROGRESS</button><button id="qaeJourneyRestore" class="btn ghost" type="button">RESTORE MY PROGRESS</button><button id="qaeJourneyDelete" class="btn ghost" type="button">DELETE CLOUD BACKUP</button></div><p id="qaeJourneyCloudStatus" class="muted" role="status" aria-live="polite"></p></div><button id="qaeLogout" type="button" class="btn ghost">SIGN OUT</button></div><p id="qaeAuthStatus" role="status" aria-live="polite" class="muted"></p></div></div></section>
+<section id="qae-account" style="scroll-margin-top:100px"><div class="wrap"><div class="card" style="max-width:640px;margin:auto;padding:24px;text-align:center"><h2>Your personal account</h2><p class="muted">Sign in with your email from anywhere in the world. You can explore the free assessment without an account.</p><div id="qaeSignedOut"><form id="qaeEmailSend" style="text-align:left"><label for="qaeEmail">Email address</label><input id="qaeEmail" class="field" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" style="font-size:16px"><button id="qaeSendEmail" class="btn" type="submit" disabled style="width:100%">CONTINUE WITH EMAIL</button></form><form id="qaeEmailVerify" hidden style="text-align:left;margin-top:14px"><label for="qaeEmailOtp">Email verification code (if received)</label><input id="qaeEmailOtp" class="field" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" required style="font-size:16px"><button id="qaeVerifyEmail" class="btn" type="submit">VERIFY EMAIL CODE</button><button id="qaeChangeEmail" class="btn ghost" type="button">CHANGE EMAIL</button></form><details id="qaePasswordLogin" style="margin-top:16px;text-align:left"><summary style="cursor:pointer">Sign in with password (existing account)</summary><form id="qaePasswordForm" style="margin-top:12px"><label for="qaePasswordEmail">Email address</label><input id="qaePasswordEmail" class="field" type="email" autocomplete="username" maxlength="254" required style="font-size:16px"><label for="qaePasswordValue">Password</label><input id="qaePasswordValue" class="field" type="password" autocomplete="current-password" required style="font-size:16px"><button id="qaePasswordSubmit" class="btn ghost" type="submit" disabled> SIGN IN WITH PASSWORD </button></form></details><details id="qaeIndiaLogin" style="margin-top:20px;text-align:left"><summary style="cursor:pointer">India mobile sign-in (optional)</summary><form id="qaeSmsSend" hidden style="text-align:left"><label for="qaePhone">Mobile number (+91)</label><input id="qaePhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" required placeholder="10-digit mobile number" style="display:block;width:100%;padding:12px;margin:10px 0;background:#141d36;color:#f3efff;border:1px solid #8a80ba;border-radius:10px;font-size:16px"><button id="qaeSendOtp" class="btn" type="submit" disabled style="width:100%">SEND OTP</button></form><form id="qaeSmsVerify" hidden style="text-align:left;margin-top:15px"><label for="qaeOtp">6-digit SMS code</label><input id="qaeOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required style="display:block;width:100%;padding:12px;margin:10px 0"><button class="btn" type="submit" id="qaeVerifyOtp">VERIFY &amp; LOGIN</button><button class="btn ghost" type="button" id="qaeChangePhone" style="margin-top:8px">CHANGE NUMBER</button></form><p class="muted" id="qaeSmsNotice">India mobile sign-in is currently limited to testing. Please use email.</p></details></div><div id="qaeSignedIn" hidden><p id="qaeAccountEmail" style="overflow-wrap:anywhere"></p><div class="card" style="padding:16px;margin:12px 0"><h3>My Aura Passport</h3><p id="qaePurchaseStatus" role="status">Checking purchase status…</p><button type="button" class="btn ghost" onclick="qaeRestorePassport()">CHECK MY PURCHASE</button><button type="button" class="btn" id="qaeOpenPurchased" hidden onclick="qaeOpenPurchasedBasic()">OPEN MY PASSPORT</button><button type="button" class="btn" id="qaeResumePurchased" hidden onclick="qaeOpenVerifiedJourney()">OPEN 21-DAY JOURNEY</button><button type="button" class="btn ghost" id="qaePurchasedPdf" onclick="if(qaeVerifiedBasic()){qaeOpenPurchasedBasic();qaeDownloadPassportPdf(true)}else showPassportOffer()">PASSPORT PDF</button></div><div style="margin:18px 0"><button id="qaeCloudLoad" type="button" class="btn ghost">MY SAVED ASSESSMENT</button><div id="qaeCloudCard" hidden style="text-align:left;padding:14px;border:1px solid #8a80ba55;border-radius:12px;margin-top:14px"><p><strong>FOCUS AREA</strong><br><span id="qaeCloudFocus"></span></p><p><strong>CURRENT MODE</strong><br><span id="qaeCloudMode"></span></p><p><strong>CORE INTENTION</strong><br><span id="qaeCloudIntention"></span></p><p><strong>PRACTICE ANCHOR</strong><br><span id="qaeCloudPractice"></span></p><button type="button" id="qaeCloudDelete" class="btn ghost">DELETE SAVED ASSESSMENT</button></div><p id="qaeCloudStatus" role="status" aria-live="polite" class="muted"></p></div><div class="card" style="padding:16px;margin:16px 0"><h3>21-day journey cloud backup</h3><p class="muted">Save completed days and four assessment choices to your account. Private notes, names and payment tokens are not uploaded. Restoring progress does not unlock paid features.</p><div class="neoactions"><button id="qaeJourneyBackup" class="btn" type="button">BACK UP MY PROGRESS</button><button id="qaeJourneyRestore" class="btn ghost" type="button">RESTORE MY PROGRESS</button><button id="qaeJourneyDelete" class="btn ghost" type="button">DELETE CLOUD BACKUP</button></div><p id="qaeJourneyCloudStatus" class="muted" role="status" aria-live="polite"></p></div><button id="qaeLogout" type="button" class="btn ghost">SIGN OUT</button></div><p id="qaeAuthStatus" role="status" aria-live="polite" class="muted"></p></div></div></section>
 <footer><div class="wrap"><b>QUANTUM AURA ENGINEERING</b><p>Sacred Geometry. Mindful Living. Personal Growth.</p><p>Inspired by the Himalayas · Created in India · Designed for a global community.</p><p><a href="#global-pricing">Passport plans</a> · <a href="#qae-account">Account</a> · <a href="#sample-passport">Free sample</a></p><p>For spiritual wellness and self-reflection only. Not medical, psychological or scientific diagnosis or treatment.</p></div></footer>
 <div id="scanner"><div class="scanbox"><div class="scanhead"><div><div class="eyebrow">QUANTUM AURA EXPERIENCE</div><b>Aura Self-Reflection Assessment</b></div><button class="x" onclick="closeScan()">×</button></div><div class="camera" id="cam"><video id="video" autoplay playsinline muted></video><div class="ph" id="ph">◎<br>Camera is not active yet</div><div class="oval"></div><div class="scanline"></div></div><div class="scanbody" id="scanbody"><b id="status">Allow front-camera access to begin.</b><div class="progress"><div class="bar" id="bar"></div></div><p class="notice">This visual camera experience does not scientifically measure an invisible aura. Your personalised profile is based on your self-reflection answers.</p><div class="actions"><button class="btn" id="allow" onclick="cameraOn()">ALLOW CAMERA</button><button class="btn ghost" id="start" style="display:none" onclick="scanNow()">START VISUAL SCAN</button></div><div class="done" id="done"><b>Visual scan complete.</b><p class="muted">Continue to your Aura-Coding™ self-reflection assessment.</p><button class="btn" onclick="beginAssessment()">CONTINUE TO ASSESSMENT</button></div></div>
 <div class="assess" id="assessment"><div id="questions">
@@ -181,7 +181,7 @@ function renderAssessmentResult(){if(!answers.qaeProfileId)return;$('questions')
 if(L==='dev'){const t=x=>hindiTranslations[x]||x;$('rtitle').textContent=(answers.name?answers.name+' — ':'')+'व्यक्तिगत संकल्प प्रोफ़ाइल';$('rtext').textContent='आपके उत्तरों के अनुसार आपकी प्राथमिकता '+t(answers.focus)+' है। अपने संकल्प '+t(answers.intention)+' के लिए छोटे नियमित अभ्यास पर ध्यान दें।'+(answers.progress?' आपकी चुनी हुई प्रगति: “'+answers.progress+'”':'');}applyLanguage()}
 
 function hashText(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
-function createSigil(){if(!qaeVerifiedPremium()){showPassportOffer();return;}
+function createSigil(){if(!qaeVerifiedBasic()){showPassportOffer();return;}
  const seed=[answers.focus,answers.mode,answers.intention,answers.practice,answers.name].join('|'),n=hashText(seed),cx=160,cy=160;
  const pts=[];for(let i=0;i<7;i++){let a=((n>>(i*3%24))%360+i*51)*Math.PI/180,r=55+((n>>(i*4%20))%65);pts.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r])}
  let path='M '+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L ')+' Z';
@@ -191,7 +191,7 @@ function createSigil(){if(!qaeVerifiedPremium()){showPassportOffer();return;}
  $('sigilframe').innerHTML='<svg id="sigilsvg" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg"><circle cx="160" cy="160" r="146" fill="none" stroke="#e9c77b" opacity=".32"/>'+halo+'<g fill="none" stroke="#63eaff" stroke-width="2" opacity=".88" transform="rotate('+rot+' 160 160)">'+circles+'<path d="'+path+'"/>'+spokes+'<circle cx="160" cy="160" r="8" fill="#e9c77b" stroke="#e9c77b"/></g><circle cx="160" cy="160" r="142" fill="none" stroke="#9b78ff" stroke-width="1" opacity=".55"/></svg>';
  $('sigilintent').textContent=answers.intention||'Intention';$('sigilcode').textContent='QAE-'+n.toString(16).toUpperCase().slice(0,8);$('sigiltitle').textContent=(answers.name?answers.name+"'s":"Your")+' Personal Sigil™';$('sigilpanel').classList.add('show');$('sigilpanel').scrollIntoView({behavior:'smooth',block:'start'});localStorage.setItem('qae_sigil_seed',seed)
 }
-function downloadSigil(){if(!qaeVerifiedPremium()){showPassportOffer();return;}
+function downloadSigil(){if(!qaeVerifiedBasic()){showPassportOffer();return;}
  const svg=$('sigilsvg');if(!svg)return;const data=new XMLSerializer().serializeToString(svg),blob=new Blob([data],{type:'image/svg+xml'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='quantum-aura-personal-sigil.svg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)
 }
 
@@ -213,7 +213,7 @@ function qaeArtIntention(value,lang){
  const valid=['Clarity','Grounding','Confidence','Connection','Consistency','Growth'];const v=valid.includes(value)?value:'Clarity';const hi={Clarity:'स्पष्टता',Grounding:'स्थिरता',Confidence:'आत्मविश्वास',Connection:'जुड़ाव',Consistency:'निरंतरता',Growth:'विकास'};return lang==='dev'?hi[v]:v.toUpperCase();
 }
 
-function createNeoYantra(){if(!qaeVerifiedPremium()){showPassportOffer();return;}
+function createNeoYantra(){if(!qaeVerifiedBasic()){showPassportOffer();return;}
  if(!$('sigilsvg'))createSigil();
  const seed=[answers.focus,answers.mode,answers.intention,answers.practice,answers.name,'neo'].join('|'),n=hashText(seed);
  const petals=8+(n%5)*2, cx=200,cy=200;
@@ -336,8 +336,8 @@ function qaeJpegPdf(jpegs,width,height){
  push('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');return parts;
 }
 async function qaeDownloadPassportPdf(personal=false){
- if(personal&&!qaeVerifiedPremium()){showPassportOffer();return;}
- const status=document.getElementById(personal?'qaePassportDownloadStatus':'qaeSamplePdfStatus');
+ if(personal&&!qaeVerifiedBasic()){showPassportOffer();return;}
+ const status=document.getElementById(personal?'qaePassportDownloadStatus':'qaeSamplePdfStatus')||document.getElementById('qaePurchaseStatus');
  const say=(en,hi,roman)=>{if(status)status.textContent=qaeExportText(en,hi,roman);};
  try{
   say('Preparing your PDF…','PDF तैयार हो रहा है…','PDF taiyar ho raha hai…');
@@ -375,7 +375,7 @@ function downloadNeoYantra(){if(!qaeVerifiedPremium()){showPassportOffer();retur
 }
 
 function profileKey(){if(!answers.qaeProfileId){const bytes=new Uint8Array(12);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(bytes);else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);answers.qaeProfileId=Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');}return answers.qaeProfileId;}
-function createPersonalMantra(){if(!qaeVerifiedPremium()){showPassportOffer();return;}
+function createPersonalMantra(){if(!qaeVerifiedBasic()){showPassportOffer();return;}
  const panel=$('mantrapanel'),neo=$('neopanel');
  if(!panel||!neo){alert('Please refresh the page.');return}
  if(panel.parentElement!==neo)neo.appendChild(panel);
@@ -482,7 +482,7 @@ function resumeSavedJourney(){if(!qaeVerifiedPremium()){showPassportOffer();retu
   openJourney();
  }catch(e){alert('Saved journey could not be opened. Please try your assessment again.')}
 }
-function showResumeAction(){
+function showResumeAction(){return;
  try{
   const p=JSON.parse(localStorage.getItem('qae_profile')||'null');
   if(!p||!p.qaeProfileId||!localStorage.getItem('qae_passport_access_v1'))return;
@@ -907,39 +907,24 @@ showResumeAction();
 </script><script id="qae-payment-gate-v1">
 // The static GitHub Pages frontend has no trusted payment verification channel.
 // Do not treat localStorage, query parameters or client-set flags as proof of purchase.
-let qaePremiumAuthorized=false;
-let qaeAccessCheck=null;
-const QAE_ACCESS_STORAGE='qae_passport_access_v1';
-function qaeVerifiedPremium(){return qaePremiumAuthorized;}
-function qaeSavedToken(){try{return localStorage.getItem(QAE_ACCESS_STORAGE)||''}catch{return ''}}
-async function qaeValidatePassport(token){
- if(!token)return false;
- if(qaeAccessCheck)return qaeAccessCheck;
- qaeAccessCheck=(async()=>{
-  qaePremiumAuthorized=false;
-  const r=await qaePaymentApi({action:'access',token});
-  if(r.verified!==true||r.product_code!=='aura_passport')throw new Error('Passport access not verified.');
-  qaePremiumAuthorized=true;
-  return true;
- })();
- try{return await qaeAccessCheck}finally{qaeAccessCheck=null}
+let qaeTier=null,qaeAccountId=null,qaeAccessEpoch=0;
+function qaeVerifiedPremium(){return !!qaeAccountId&&qaeTier==='premium';}
+function qaeVerifiedBasic(){return !!qaeAccountId&&(qaeTier==='basic'||qaeTier==='premium');}
+function qaeSetAccess(tier){qaeTier=tier;const status=$('qaePurchaseStatus'),basic=$('qaeOpenPurchased'),premium=$('qaeResumePurchased');if(status)status.textContent=tier==='premium'?'Premium Passport verified':tier==='basic'?'Basic Passport verified':'No verified Passport purchase';if(basic)basic.hidden=!qaeVerifiedBasic();if(premium)premium.hidden=!qaeVerifiedPremium();}
+async function qaeValidatePassport(){
+ if(!qaeAccountId)return false;
+ const epoch=qaeAccessEpoch,id=qaeAccountId;
+ const r=await qaePaymentApi({action:'access'});
+ if(epoch!==qaeAccessEpoch||id!==qaeAccountId)return false;
+ qaeSetAccess(r.verified===true&&['basic','premium'].includes(r.tier)?r.tier:null);
+ return qaeVerifiedBasic();
 }
-async function qaeRestorePassport(){
- const token=qaeSavedToken();if(!token)return;
- try{await qaeValidatePassport(token)}catch(e){console.warn('Passport access could not be restored.')}
-}
-async function qaeOpenVerifiedJourney(){
- if(!qaeVerifiedPremium()){
-  const token=qaeSavedToken();
-  if(!token)return false;
-  try{await qaeValidatePassport(token)}catch(e){alert(L==='dev'?'पासपोर्ट का सत्यापन नहीं हो सका। दोबारा भुगतान न करें। फिर से प्रयास करें।':'Passport verification is unavailable. Do not pay again. Please retry.');return false;}
- }
- if(!qaeVerifiedPremium())return false;
- if($('qaePremiumOffer'))$('qaePremiumOffer').style.display='none';
- resumeSavedJourney();applyLanguage();return true;
-}
+async function qaeRestorePassport(){if(!qaeAccountId)return;try{await qaeValidatePassport()}catch(e){qaeSetAccess(null);if($('qaePurchaseStatus'))$('qaePurchaseStatus').textContent='Purchase verification unavailable. Please retry; do not pay again.';}}
+function qaeOpenPurchasedBasic(){if(!qaeVerifiedBasic()){showPassportOffer();return;}let p=null;try{p=JSON.parse(localStorage.getItem('qae_profile')||'null')}catch{}if(!p?.qaeProfileId){openScan();return;}openScan();beginAssessment();answers=p;renderAssessmentResult();createSigil();createNeoYantra();createPersonalMantra();}
+async function qaeOpenVerifiedJourney(){try{await qaeValidatePassport()}catch(e){alert('Passport verification unavailable. Do not pay again.');return false;}if(!qaeVerifiedPremium()){showPassportOffer();return false;}resumeSavedJourney();applyLanguage();return true;}
+function qaeAccountChanged(user){const id=user?.email&&user.email_confirmed_at?user.id:null;if(id===qaeAccountId)return;qaeAccessEpoch++;qaeAccountId=id;qaeSetAccess(null);for(const name of ['sigilpanel','neopanel','mantrapanel'])$(name)?.classList.remove('show');if($('journey'))$('journey').style.display='none';if($('passportOverlay'))$('passportOverlay').style.display='none';if(typeof qaeFullStop==='function')qaeFullStop();if(typeof qaeCloseCheckout==='function')qaeCloseCheckout();if(id)setTimeout(()=>qaeRestorePassport(),0);}
 function showPassportOffer(){
- if(qaeVerifiedPremium()||qaeSavedToken()){qaeOpenVerifiedJourney();return;}
+ if(qaeVerifiedPremium()){resumeSavedJourney();return;}
  let saved=null;try{saved=JSON.parse(localStorage.getItem('qae_profile')||'null')}catch(e){}
  if(!answers.qaeProfileId&&!saved?.qaeProfileId){openScan();return;}
  if(!answers.qaeProfileId&&saved?.qaeProfileId){answers=saved;}
@@ -955,22 +940,24 @@ function showPassportOffer(){
  else alert('Complete the free Aura Assessment first. Premium checkout is coming soon.');
 }
 const QAE_PAYMENT_API='https://rllaujgkvfejmomrebss.supabase.co/functions/v1/quantum-payments';
-const QAE_PACKAGES={aura_passport:['Aura Passport',999],consultation_5000:['Aura Alignment — 1 session',5000],consultation_11000:['Transformation Journey — 2 sessions',11000],consultation_21000:['Private Mentorship — 4 sessions',21000]};
+const QAE_PACKAGES={aura_passport_basic:['Basic Aura Passport',299],aura_passport:['Aura Passport',999],consultation_5000:['Aura Alignment — 1 session',5000],consultation_11000:['Transformation Journey — 2 sessions',11000],consultation_21000:['Private Mentorship — 4 sessions',21000]};
 function requestPassportCheckout(){qaeOpenCheckout('aura_passport')}
 const QAE_CHECKOUT_ENABLED=false; // Keep disabled until successful end-to-end test and launch approval.
 function qaeOpenCheckout(code){
+ if(!qaeAccountId){closeScan();$('qae-account').scrollIntoView({block:'start',behavior:'smooth'});alert('Please sign in with your verified email before purchasing.');return;}
  if(!QAE_CHECKOUT_ENABLED){alert(L==='dev'?hindiTranslations['Paid services are temporarily unavailable while payment and delivery are being verified. Please enjoy the free assessment.']:'Paid services are temporarily unavailable while payment and delivery are being verified. Please enjoy the free assessment.');return;}
  const overlay=document.getElementById('qaeCheckoutOverlay'),form=document.getElementById('qaeCheckoutForm');
  if(!overlay||!QAE_PACKAGES[code])return;
- form.reset();form.elements.product_code.value=code;document.getElementById('qaeBookingAfterPay').style.display='none';
- document.getElementById('qaeCheckoutTitle').textContent=QAE_PACKAGES[code][0]+' — ₹'+QAE_PACKAGES[code][1].toLocaleString('en-IN');
- document.getElementById('qaeCallOptions').style.display=code==='aura_passport'?'none':'block';
+ form.reset();form.elements.product_code.value=code;form.elements.currency.value=qaeMarket==='india'?'INR':'USD';form.elements.customer_email.value=window.qaeCheckoutEmail||'';form.elements.customer_email.readOnly=true;form.elements.customer_phone.required=code.startsWith('consultation_');document.getElementById('qaeBookingAfterPay').style.display='none';
+ document.getElementById('qaeCheckoutTitle').textContent=QAE_PACKAGES[code][0]+' — '+QAE_MARKET_PRICES[qaeMarket][code==='aura_passport'?'premium':code==='aura_passport_basic'?'basic':code];
+ document.getElementById('qaeCallOptions').style.display=code.startsWith('consultation_')?'block':'none';
  document.getElementById('qaeCheckoutStatus').textContent='';
  overlay.style.display='flex';
 }
 function qaeCloseCheckout(){document.getElementById('qaeCheckoutOverlay').style.display='none'}
 async function qaePaymentApi(data){
- const r=await fetch(QAE_PAYMENT_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+ const session=await window.qaePaymentSession?.();if(!session?.access_token||session.user?.id!==qaeAccountId)throw Error('Please sign in with your verified email.');
+ const r=await fetch(QAE_PAYMENT_API,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify(data)});
  const j=await r.json().catch(()=>({}));
  if(!r.ok)throw new Error(j.error||j.message||'Payment service unavailable. Please try later.');
  return j;
@@ -997,18 +984,18 @@ async function qaeShowBooking(payment,method,code){
 }
 async function qaeSubmitCheckout(event){
  event.preventDefault();
- if(!QAE_CHECKOUT_ENABLED){return;}
+ if(!QAE_CHECKOUT_ENABLED||!qaeAccountId){return;}
  const form=event.currentTarget,submit=form.querySelector('button[type=submit]'),status=document.getElementById('qaeCheckoutStatus');
- const code=form.elements.product_code.value;
+ const code=form.elements.product_code.value,currency=form.elements.currency.value;
  const name=form.elements.customer_name.value.trim(),email=form.elements.customer_email.value.trim(),phone=form.elements.customer_phone.value.trim();
- const method=code==='aura_passport'?'Digital delivery':form.elements.call_method.value;
- const note=code==='aura_passport'?'Aura Passport digital purchase':'Preferred consultation: '+method+'. Preferred day/time (subject to confirmation): '+form.elements.preferred_time.value+'. Monday–Saturday 10:00–18:00 IST; Sunday closed; 30-minute sessions with 15-minute breaks.';
+ const method=!code.startsWith('consultation_')?'Digital delivery':form.elements.call_method.value;
+ const note=!code.startsWith('consultation_')?'Aura Passport digital purchase':'Preferred consultation: '+method+'. Preferred day/time (subject to confirmation): '+form.elements.preferred_time.value+'. Monday–Saturday 10:00–18:00 IST; Sunday closed; 30-minute sessions with 15-minute breaks.';
  submit.disabled=true;status.textContent='Preparing secure checkout…';
  try{
-  const order=await qaePaymentApi({action:'create',product_code:code,name,email,phone,note});
+  const order=await qaePaymentApi({action:'create',product_code:code,currency,name,email,phone,note});
   if(!order.order_id||!order.key_id)throw new Error('Checkout is not ready yet.');
   if(!window.Razorpay)throw new Error('Razorpay checkout could not load. Please retry.');
-  const rz=new Razorpay({key:order.key_id,order_id:order.order_id,amount:order.amount,currency:'INR',name:'Quantum Aura Engineering',description:QAE_PACKAGES[code][0],prefill:{name,email,contact:phone},theme:{color:'#493e88'},handler:async function(p){
+  const rz=new Razorpay({key:order.key_id,order_id:order.order_id,amount:order.amount,currency:order.currency,name:'Quantum Aura Engineering',description:QAE_PACKAGES[code][0],prefill:{name,email,contact:phone},theme:{color:'#493e88'},handler:async function(p){
     status.textContent='Verifying your payment…';
     try{
      const verified=await qaePaymentApi({action:'verify',razorpay_order_id:p.razorpay_order_id,razorpay_payment_id:p.razorpay_payment_id,razorpay_signature:p.razorpay_signature});
@@ -1016,11 +1003,10 @@ async function qaeSubmitCheckout(event){
      status.textContent='Payment verified. Reference: '+p.razorpay_payment_id+'. Please keep this reference.';
      if(code.startsWith('consultation_')){qaeShowBooking(p,method,code)}
      else{
-      if(!verified.access_token)throw new Error('Passport access not issued.');
-      localStorage.setItem(QAE_ACCESS_STORAGE,verified.access_token);
-      await qaeValidatePassport(verified.access_token);
+      if(verified.mode==='test'){status.textContent='Test payment verified. No live purchase or paid access.';submit.disabled=false;return;}
+      if(!await qaeValidatePassport())throw new Error('Passport access not verified.');
       status.textContent+=' Passport access verified.';
-      qaeCloseCheckout();await qaeOpenVerifiedJourney();
+      qaeCloseCheckout();if(qaeVerifiedPremium())await qaeOpenVerifiedJourney();else qaeOpenPurchasedBasic();
      }
      submit.disabled=false;
     }catch(err){status.textContent='Payment response received, but verification is pending. Do not pay again. Contact support with your Razorpay payment reference: '+p.razorpay_payment_id;submit.disabled=false;}
@@ -1035,7 +1021,7 @@ async function qaeSubmitCheckout(event){
  document.getElementById('qae-account').before(section);
 
  const overlay=document.createElement('div');overlay.id='qaeCheckoutOverlay';overlay.style.cssText='display:none;position:fixed;inset:0;z-index:11000;background:#040717ed;align-items:center;justify-content:center;padding:16px;overflow:auto';
- overlay.innerHTML='<div style="width:min(510px,100%);max-height:92vh;overflow:auto;background:#13172e;color:#f8f8ff;border:1px solid #7e8cc2;border-radius:20px;padding:22px"><div style="display:flex;justify-content:space-between;gap:10px"><h2 id="qaeCheckoutTitle">Secure Checkout</h2><button type="button" class="btn ghost" onclick="qaeCloseCheckout()" aria-label="Close">×</button></div><p>All payments are processed by Razorpay.</p><form id="qaeCheckoutForm" onsubmit="qaeSubmitCheckout(event)" style="display:grid;gap:12px"><input type="hidden" name="product_code"><label>Full name<input name="customer_name" required maxlength="100" autocomplete="name" style="display:block;width:100%;padding:12px"></label><label>Email<input name="customer_email" type="email" required maxlength="200" autocomplete="email" style="display:block;width:100%;padding:12px"></label><label>Phone / WhatsApp<input name="customer_phone" type="tel" required pattern="[0-9+ ()-]{10,18}" autocomplete="tel" style="display:block;width:100%;padding:12px"></label><div id="qaeCallOptions"><label>Consultation mode<select name="call_method" style="display:block;width:100%;padding:12px"><option value="Phone Call">Phone Call</option><option value="Video Call">Video Call</option></select></label><label>Preferred date and time (Monday–Saturday, 10 AM–6 PM IST)<input name="preferred_time" type="datetime-local" style="display:block;width:100%;padding:12px"></label><small>Requested time is not a confirmed appointment. Sunday bookings are not available.</small></div><button type="submit" class="btn">CONTINUE TO RAZORPAY</button><p id="qaeCheckoutStatus" role="status" aria-live="polite" style="overflow-wrap:anywhere"></p><div id="qaeBookingAfterPay" style="display:none"></div></form></div>';
+ overlay.innerHTML='<div style="width:min(510px,100%);max-height:92vh;overflow:auto;background:#13172e;color:#f8f8ff;border:1px solid #7e8cc2;border-radius:20px;padding:22px"><div style="display:flex;justify-content:space-between;gap:10px"><h2 id="qaeCheckoutTitle">Secure Checkout</h2><button type="button" class="btn ghost" onclick="qaeCloseCheckout()" aria-label="Close">×</button></div><p>All payments are processed by Razorpay.</p><form id="qaeCheckoutForm" onsubmit="qaeSubmitCheckout(event)" style="display:grid;gap:12px"><input type="hidden" name="product_code"><input type="hidden" name="currency"><label>Full name<input name="customer_name" required maxlength="100" autocomplete="name" style="display:block;width:100%;padding:12px"></label><label>Email<input name="customer_email" type="email" required maxlength="200" autocomplete="email" style="display:block;width:100%;padding:12px"></label><label>Phone / WhatsApp<input name="customer_phone" type="tel" required pattern="[0-9+ ()-]{10,18}" autocomplete="tel" style="display:block;width:100%;padding:12px"></label><div id="qaeCallOptions"><label>Consultation mode<select name="call_method" style="display:block;width:100%;padding:12px"><option value="Phone Call">Phone Call</option><option value="Video Call">Video Call</option></select></label><label>Preferred date and time (Monday–Saturday, 10 AM–6 PM IST)<input name="preferred_time" type="datetime-local" style="display:block;width:100%;padding:12px"></label><small>Requested time is not a confirmed appointment. Sunday bookings are not available.</small></div><button type="submit" class="btn">CONTINUE TO RAZORPAY</button><p id="qaeCheckoutStatus" role="status" aria-live="polite" style="overflow-wrap:anywhere"></p><div id="qaeBookingAfterPay" style="display:none"></div></form></div>';
  overlay.addEventListener('click',e=>{if(e.target===overlay)qaeCloseCheckout()});document.body.appendChild(overlay);
  applyLanguage();
  qaeRestorePassport();
@@ -1048,6 +1034,7 @@ let pending="",busy=false,after=0,emailPending="",emailBusy=false,emailAfter=0;
 try{
  const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm");
  const client=createClient("https://rllaujgkvfejmomrebss.supabase.co","sb_publishable_1KtzU8f07a7cgVW46g6AVA_lEs9rKEq",{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"qae-account-session-v1"}});
+window.qaePaymentSession=async()=>{const {data,error}=await client.auth.getSession();if(error)throw error;return data.session;};
 let currentUser=null,cloudRow=null,cloudDraft=null,cloudEpoch=0,cloudBusy=false;
  const cloudSay=(id,en,hi,hing)=>{el(id).textContent=L==="dev"?hi:L==="hi"?hing:en};
  const choices=["focus","mode","intention","practice"];
@@ -1105,7 +1092,7 @@ let currentUser=null,cloudRow=null,cloudDraft=null,cloudEpoch=0,cloudBusy=false;
  el("qaeCloudLoad").onclick=loadCloud;
  el("qaeCloudSave").onclick=async()=>{if(!currentUser||!cloudDraft||cloudBusy)return;const id=currentUser,epoch=cloudEpoch,draft=cloudDraft;cloudBusy=true;el("qaeCloudSave").disabled=true;try{const {error}=await client.from("assessments").insert({user_id:id,...draft});if(error)throw error;if(epoch!==cloudEpoch)return;if(cloudDraft===draft){cloudDraft=null;cloudSay("qaeCloudSaveStatus","Assessment saved to your account.","आकलन आपके अकाउंट में सहेज दिया गया।","Assessment account mein save ho gaya.");}}catch{if(epoch===cloudEpoch){cloudSay("qaeCloudSaveStatus","Could not save. Please retry.","सेव नहीं हुआ। फिर कोशिश करें।","Save nahi hua. Retry karein.");el("qaeCloudSave").disabled=false;}}finally{if(epoch===cloudEpoch)cloudBusy=false;}};
  el("qaeCloudDelete").onclick=async()=>{if(!currentUser||!cloudRow||cloudBusy)return;if(!confirm(L==="dev"?"यह सहेजा गया आकलन हटाएँ?":"Delete this saved assessment?"))return;const id=currentUser,row=cloudRow,epoch=cloudEpoch;cloudBusy=true;el("qaeCloudDelete").disabled=true;try{const {error}=await client.from("assessments").delete().eq("user_id",id).eq("id",row);if(error)throw error;if(epoch!==cloudEpoch)return;cloudRow=null;el("qaeCloudCard").hidden=true;cloudSay("qaeCloudStatus","Saved assessment deleted.","सहेजा गया आकलन हटा दिया गया।","Saved assessment delete ho gaya.");}catch{if(epoch===cloudEpoch)cloudSay("qaeCloudStatus","Could not delete. Please retry.","हटा नहीं पाए। फिर कोशिश करें।","Delete nahi hua. Retry karein.");}finally{if(epoch===cloudEpoch){cloudBusy=false;el("qaeCloudDelete").disabled=false;}}};
-  function show(user){const next=user?.id||null;if(next!==currentUser){cloudEpoch++;clearCloud();el("qaeJourneyCloudStatus").textContent="";currentUser=next;}el("qaeSignedOut").hidden=!!user;el("qaeSignedIn").hidden=!user;el("qaeAccountEmail").textContent=user?(user.phone?"+"+user.phone.replace(/^\+/,""):user.email||"Signed in"):"";btn.disabled=!ENABLE_SMS_LOGIN;}
+  function show(user){window.qaeCheckoutEmail=user?.email||"";qaeAccountChanged(user);const next=user?.id||null;if(next!==currentUser){cloudEpoch++;clearCloud();el("qaeJourneyCloudStatus").textContent="";currentUser=next;}el("qaeSignedOut").hidden=!!user;el("qaeSignedIn").hidden=!user;el("qaeAccountEmail").textContent=user?(user.phone?"+"+user.phone.replace(/^\+/,""):user.email||"Signed in"):"";btn.disabled=!ENABLE_SMS_LOGIN;}
  client.auth.onAuthStateChange((event,session)=>show(session?.user||null));
  const {data,error}=await client.auth.getSession();if(error)throw error;show(data.session?.user||null);
 
