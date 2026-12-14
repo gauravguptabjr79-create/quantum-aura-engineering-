@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Final product test | QAE</title><style>body{background:#090e20;color:#f7f3e9;font:17px/1.65 system-ui;max-width:580px;margin:auto;padding:24px}a{color:#eac882}section{background:#141b31;border:1px solid #39425b;border-radius:16px;padding:22px;margin:24px 0}button{background:#eac882;border:0;border-radius:10px;color:#171628;padding:16px;font:600 16px system-ui;width:100%}button:disabled{opacity:.5}h1{font-size:30px;line-height:1.25}p{overflow-wrap:anywhere}</style></head><body><a href="/digital-library/manage/index.html">Back to library administration</a><h1>Final product test</h1><section><p>Owner-only • Razorpay Test Mode</p><h2>Mindfulness &amp; Personal Boundaries</h2><p><strong>INR 499 — TEST ONLY</strong></p><p>No real money will be charged. This page can only test this product.</p><p id="test-config" role="status">Checking configuration…</p><button id="test-pay" type="button" disabled>Test Mindfulness — ₹499</button><p id="test-status" role="status" aria-live="polite"></p><a href="/#qae-account">Sign in to QAE if needed</a></section><script src="https://checkout.razorpay.com/v1/checkout.js" defer></script><script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2.49.4";
+const client=createClient("https://rllaujgkvfejmomrebss.supabase.co","sb_publishable_1KtzU8f07a7cgVW46g6AVA_lEs9rKEq",{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:"qae-account-session-v1"}});
+const api="https://rllaujgkvfejmomrebss.supabase.co/functions/v1/qae-library-delivery";
+const el=id=>document.getElementById(id);
+const checkoutApi="https://rllaujgkvfejmomrebss.supabase.co/functions/v1/qae-library-checkout";
+const testNames={library_blueprint:"Personalized Aura Blueprint",library_colors:"Aura Colors & Archetypes",library_workbook:"21-Day Reflection Workbook",library_geometry:"Sacred Geometry & Yantra Manual",library_boundaries:"Mindfulness & Personal Boundaries"};
+let testReady=false,testBusy=false;
+async function testCall(body,session){const r=await fetch(checkoutApi,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||"Test checkout unavailable");return j;}
+async function testSession(){const {data,error}=await client.auth.getSession();if(error||!data.session)throw Error("Sign in first.");return data.session;}
+async function testConfig(){const button=el("test-pay"),note=el("test-config");testReady=false;button.disabled=true;try{const s=await testSession(),j=await testCall({action:"status"},s);if(!j.owner_test)throw Error("Owner access required");testReady=j.test_ready===true;note.textContent=testReady?"Test credentials configured. No real money will be charged.":"Test keys not configured. Add separate Razorpay Test Mode keys to Supabase secrets first.";button.disabled=!testReady||testBusy;}catch(e){note.textContent=e.message;}}
+async function testDownload(code,session){const r=await fetch(api,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({action:"test_download",product_code:code,intention:""})});if(!r.ok){const j=await r.json().catch(()=>({}));throw Error(j.error||"Test PDF delivery failed");}const blob=await r.blob();if(!blob.type.includes("application/pdf"))throw Error("Unexpected PDF response");const current=await testSession();if(current.user.id!==session.user.id)throw Error("Account changed");const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="TEST-"+code+".pdf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+el("test-pay").onclick=async()=>{
+ if(!testReady||testBusy)return;
+ const btn=el("test-pay"),note=el("test-status"),code="library_boundaries";
+ testBusy=true;btn.disabled=true;
+ let finished=false,checking=false,success=false,rz=null,closed=false,queued=null;
+ const finish=()=>{if(finished)return;finished=true;testBusy=false;btn.disabled=!testReady;};
+ try{
+  const session=await testSession();note.textContent="Checking or preparing sandbox order…";
+  const order=await testCall({action:"create",mode:"test",currency:"INR",product_code:code},session);
+  if(order.mode!=="test"||order.product_code!==code)throw Error("Unexpected order mode or product");
+  async function complete(body,finalCheck=false){
+   if(finished||success)return;
+   if(checking){if(!queued||body.action==="verify")queued={body,finalCheck};return;}
+   checking=true;
+   try{
+    const fresh=await testSession();if(fresh.user.id!==session.user.id)throw Error("Account changed");
+    note.textContent="Checking gateway payment status…";
+    let verified;
+    try{verified=await testCall({...body,mode:"test"},fresh);}
+    catch(e){if(body.action!=="verify")throw e;verified=await testCall({action:"recover",mode:"test",razorpay_order_id:order.order_id},fresh);}
+    if(!verified.verified||verified.mode!=="test"||verified.product_code!==code)throw Error("Test payment not verified");
+    success=true;note.textContent="Test payment verified. Preparing PDF…";
+    if(rz&&!closed){try{rz.close();}catch{}}
+    await testDownload(code,fresh);
+    note.textContent="PASS: Mindfulness & Personal Boundaries — payment verified and PDF download requested. No real sale recorded.";
+    finish();
+   }catch(e){
+    if(success){note.textContent="Payment verified, but download failed: "+e.message+". Reopen this product to recover without paying again.";finish();}
+    else if(finalCheck||closed){note.textContent=e.message+" — reopen this product to check the existing order again. Do not pay twice.";finish();}
+    else{note.textContent="Payment not yet confirmed. Close the checkout to check this order automatically.";}
+   }finally{
+    checking=false;
+    if(queued&&!finished&&!success){const next=queued;queued=null;await complete(next.body,next.finalCheck||closed);}
+   }
+  }
+  const recover=()=>({action:"recover",razorpay_order_id:order.order_id});
+  if(order.recover){await complete(recover(),true);return;}
+  if(!String(order.key_id).startsWith("rzp_test_")||typeof window.Razorpay!=="function")throw Error("Test checkout script not available");
+  rz=new window.Razorpay({key:order.key_id,order_id:order.order_id,amount:order.amount,currency:order.currency,name:"Quantum Aura Engineering",description:"TEST ONLY - "+testNames[code],prefill:{email:session.user.email},theme:{color:"#eac882"},handler:p=>{void complete({action:"verify",razorpay_order_id:p.razorpay_order_id,razorpay_payment_id:p.razorpay_payment_id,razorpay_signature:p.razorpay_signature},true);},modal:{ondismiss:()=>{closed=true;void complete(recover(),true);}}});
+  rz.on("payment.failed",()=>{void complete(recover(),false);});rz.open();
+ }catch(e){note.textContent=e.message;finish();}
+};
+
+
+testConfig();</script></body></html>
