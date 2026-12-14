@@ -739,7 +739,25 @@ function qaeBuildDownloadWav(seconds=600){
 }
 let qaeDownloadBusy=false,qaeMusicDownloadBlob=null,qaePreviewAudioUrl=null;
 function qaeStopMusicPreview(){const player=$('qaeMusicPreviewPlayer');if(player)player.pause();}
-function qaePlayMusicPreview(){const player=$('qaeMusicPreviewPlayer'),status=$('qaeMeditationStatus');if(!player)return;try{qaeFullStop();qaeStopMeditation();qaeLivingStopAll();if(!qaePreviewAudioUrl){const wav=qaeBuildDownloadWav(60);qaePreviewAudioUrl=URL.createObjectURL(new Blob([wav.header,wav.pcm],{type:'audio/wav'}));player.src=qaePreviewAudioUrl;}player.currentTime=0;player.play().catch(()=>{if(status)status.textContent='Tap play on the audio player to listen.';});}catch(e){if(status)status.textContent='Preview unavailable. Try again in Chrome.';}}
+function qaeStopOtherAudioForMusic(){
+ for(const stop of [qaeFullStop,qaeStopMeditation,qaeLivingStopAll]){
+  try{stop();}catch(e){console.warn('QAE audio cleanup:',e);}
+ }
+}
+function qaePlayMusicPreview(){
+ const player=document.getElementById('qaeMusicPreviewPlayer'),status=document.getElementById('qaeMeditationStatus');if(!player)return;
+ const say=(en,hi,roman)=>{if(status)status.textContent=L==='dev'?hi:L==='hi'?roman:en;};
+ qaeStopOtherAudioForMusic();
+ try{
+  say('Preparing music…','संगीत तैयार हो रहा है…','Music taiyar ho raha hai…');
+  if(!qaePreviewAudioUrl){const wav=qaeBuildDownloadWav(60);qaePreviewAudioUrl=URL.createObjectURL(new Blob([wav.header,wav.pcm],{type:'audio/wav'}));player.src=qaePreviewAudioUrl;player.load();}
+  if(player.readyState>0)player.currentTime=0;
+  player.onplaying=()=>say('Playing meditation music.','ध्यान संगीत चल रहा है।','Meditation music chal raha hai.');
+  player.onended=()=>say('Preview complete.','पूर्वावलोकन पूरा हुआ।','Preview complete.');
+  player.onerror=()=>{if(qaePreviewAudioUrl)URL.revokeObjectURL(qaePreviewAudioUrl);qaePreviewAudioUrl=null;say('Could not load audio. Tap preview to retry.','ऑडियो लोड नहीं हुआ। फिर दबाएँ।','Audio load nahi hua. Dobara tap karein.');};
+  const result=player.play();if(result&&typeof result.catch==='function')result.catch(e=>{console.warn('QAE preview play:',e);say('Tap the play icon on the audio player.','ऑडियो प्लेयर का प्ले बटन दबाएँ।','Audio player ka play button dabayein.');});
+ }catch(e){console.error('QAE preview generation:',e);say('Unable to prepare music. Tap preview to retry.','संगीत तैयार नहीं हुआ। फिर दबाएँ।','Music taiyar nahi hua. Dobara tap karein.');}
+}
 
 function qaeDownloadMusic(statusId,personal=false){
  if(!qaeVerifiedPremium()){showPassportOffer();return;}
@@ -747,7 +765,7 @@ function qaeDownloadMusic(statusId,personal=false){
  const status=document.getElementById(statusId),hi=L==='dev',roman=L==='hi',say=(en,dev,lat)=>{if(status)status.textContent=hi?dev:roman?lat:en;};
  qaeDownloadBusy=true;
  try{
-  qaeStopMusicPreview();qaeFullStop();qaeStopMeditation();
+  qaeStopMusicPreview();qaeStopOtherAudioForMusic();
   if(!qaeMusicDownloadBlob){const wav=qaeBuildDownloadWav();qaeMusicDownloadBlob=new Blob([wav.header,wav.pcm],{type:'audio/wav'});}
   const url=URL.createObjectURL(qaeMusicDownloadBlob),a=document.createElement('a');a.href=url;a.download='Quantum-Dhyana-10-Minute-Meditation.wav';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);
   say('Download requested. Open the WAV file in your phone’s music player.','डाउनलोड अनुरोध भेजा गया। WAV फ़ाइल अपने फ़ोन के म्यूज़िक प्लेयर में खोलें।','Download request bhej di. WAV file phone ke music player mein kholein.');
@@ -951,8 +969,7 @@ function addPassportUI(){
 }
 
 addPassportUI();
-setLang(L);
-showResumeAction();
+// Language and resume controls are initialized after living-art and payment state.
 
 Object.assign(hindiTranslations,{"Himalayan Sacred Geometry, Personalized Aura Art & Guided Breathwork":"हिमालय से प्रेरित पवित्र ज्यामिति, व्यक्तिगत आभा कला और निर्देशित श्वास अभ्यास","TRY LIVING YANTRA":"लिविंग यंत्र आज़माएँ"});
 Object.assign(translations,{"Himalayan Sacred Geometry, Personalized Aura Art & Guided Breathwork":"Himalayan Sacred Geometry, personal Aura Art aur guided Breathwork","TRY LIVING YANTRA":"LIVING YANTRA AZMAYEIN"});
@@ -1102,7 +1119,8 @@ async function qaeSubmitCheckout(event){
  const overlay=document.createElement('div');overlay.id='qaeCheckoutOverlay';overlay.style.cssText='display:none;position:fixed;inset:0;z-index:11000;background:#040717ed;align-items:center;justify-content:center;padding:16px;overflow:auto';
  overlay.innerHTML='<div style="width:min(510px,100%);max-height:92vh;overflow:auto;background:#13172e;color:#f8f8ff;border:1px solid #7e8cc2;border-radius:20px;padding:22px"><div style="display:flex;justify-content:space-between;gap:10px"><h2 id="qaeCheckoutTitle">Secure Checkout</h2><button type="button" class="btn ghost" onclick="qaeCloseCheckout()" aria-label="Close">×</button></div><p>All payments are processed by Razorpay.</p><form id="qaeCheckoutForm" onsubmit="qaeSubmitCheckout(event)" style="display:grid;gap:12px"><input type="hidden" name="product_code"><input type="hidden" name="currency"><label>Full name<input name="customer_name" required maxlength="100" autocomplete="name" style="display:block;width:100%;padding:12px"></label><label>Email<input name="customer_email" type="email" required maxlength="200" autocomplete="email" style="display:block;width:100%;padding:12px"></label><label>Phone / WhatsApp<input name="customer_phone" type="tel" required pattern="[0-9+ ()-]{10,18}" autocomplete="tel" style="display:block;width:100%;padding:12px"></label><div id="qaeCallOptions"><label>Consultation mode<select name="call_method" style="display:block;width:100%;padding:12px"><option value="Phone Call">Phone Call</option><option value="Video Call">Video Call</option></select></label><label>Preferred date and time (Monday–Saturday, 10 AM–6 PM IST)<input name="preferred_time" type="datetime-local" style="display:block;width:100%;padding:12px"></label><small>Requested time is not a confirmed appointment. Sunday bookings are not available.</small></div><button type="submit" class="btn">CONTINUE TO RAZORPAY</button><p id="qaeCheckoutStatus" role="status" aria-live="polite" style="overflow-wrap:anywhere"></p><div id="qaeBookingAfterPay" style="display:none"></div></form></div>';
  overlay.addEventListener('click',e=>{if(e.target===overlay)qaeCloseCheckout()});document.body.appendChild(overlay);
- applyLanguage();
+ setLang(L);
+ showResumeAction();
  qaeRestorePassport();
 })();
 </script><script src="https://checkout.razorpay.com/v1/checkout.js" async></script><script>(async function qaeAccount(){
