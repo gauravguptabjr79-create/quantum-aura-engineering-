@@ -1032,6 +1032,7 @@ async function qaeValidatePassport(){
  const r=await qaePaymentApi({action:'access'});
  if(epoch!==qaeAccessEpoch||id!==qaeAccountId)return false;
  qaeSetAccess(r.verified===true&&['basic','premium'].includes(r.tier)?r.tier:null);
+ if(r.payment_processing&&$('qaePurchaseStatus'))$('qaePurchaseStatus').textContent=(qaeVerifiedBasic()?'Existing Passport verified. ':'')+'A payment may still be processing. Use Check My Purchase again; do not pay again yet.';
  return qaeVerifiedBasic();
 }
 async function qaeRestorePassport(){if(!qaeAccountId)return;try{await qaeValidatePassport()}catch(e){qaeSetAccess(null);if($('qaePurchaseStatus'))$('qaePurchaseStatus').textContent='Purchase verification unavailable. Please retry; do not pay again.';}}
@@ -1131,8 +1132,8 @@ async function qaeSubmitCheckout(event){
      }
      submit.disabled=false;
     }catch(err){status.textContent='Payment response received, but verification is pending. Do not pay again. Contact support with your Razorpay payment reference: '+p.razorpay_payment_id;submit.disabled=false;}
-   },modal:{ondismiss:function(){submit.disabled=false;status.textContent='Checkout closed; no new payment has been confirmed.'}}});
-  rz.on('payment.failed',function(){submit.disabled=false;status.textContent='Payment failed or was cancelled. Please retry if you were not charged.'});
+   },modal:{ondismiss:function(){submit.disabled=false;status.textContent='Checkout closed. If a payment was attempted, use Check My Purchase in your account before paying again.'}}});
+  rz.on('payment.failed',function(){submit.disabled=false;status.textContent='Checkout reported a failure. Use Check My Purchase before paying again.'});
   rz.open();
  }catch(err){status.textContent=err.message;submit.disabled=false;}
 }
