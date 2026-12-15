@@ -404,12 +404,18 @@ async function qaeCheckSandboxExport(plan,account,epoch){
  const r=await qaePaymentApi({action:'sandbox_recover',sandbox:true,product_code:plan});
  if(account!==qaeAccountId||epoch!==qaeAccessEpoch||!r.verified||r.mode!=='test'||r.tier!==null||r.product_code!==plan||r.sandbox_tier!==(plan==='aura_passport'?'premium':'basic'))throw Error('Verified sandbox payment required');
 }
+async function qaePrepareCompressedMusic(){
+ const wav=qaeBuildDownloadWav();
+ const fallback=()=>({blob:new Blob([wav.header,wav.pcm],{type:'audio/wav'}),extension:'wav'});
+ if(typeof Worker==='undefined')return fallback();
+ try{const mp3=await new Promise((resolve,reject)=>{const worker=new Worker('/audio-encoder.js?v=1');let timeout;const finish=(err,blob)=>{clearTimeout(timeout);worker.terminate();err?reject(err):resolve(blob);};worker.onmessage=({data})=>data?.ok&&data.mp3 instanceof Blob?finish(null,data.mp3):finish(Error('MP3 encoding unavailable'));worker.onerror=()=>finish(Error('Encoder unavailable'));timeout=setTimeout(()=>finish(Error('Encoder timed out')),120000);worker.postMessage({pcm:wav.pcm,rate:wav.rate});});return {blob:mp3,extension:'mp3'};}catch(e){console.warn('QAE MP3 fallback:',e);return fallback();}
+}
 let qaeSandboxMusicBusy=false;
 async function qaeSandboxMusic(){
  if(qaeSandboxMusicBusy)return;
  const status=$('qaeSandboxExportStatus'),account=qaeAccountId,epoch=qaeAccessEpoch;
  qaeSandboxMusicBusy=true;
- try{status.textContent='Verifying Premium sandbox payment…';await qaeCheckSandboxExport('aura_passport',account,epoch);status.textContent='Preparing 10-minute meditation…';const wav=qaeBuildDownloadWav();if(account!==qaeAccountId||epoch!==qaeAccessEpoch)throw Error('Account changed');qaeSaveExport(new Blob([wav.header,wav.pcm],{type:'audio/wav'}),'TEST-Quantum-Dhyana-10-Minute.wav');status.textContent='Test WAV download requested. Open in your music player.';}catch(e){status.textContent=e.message||'Test export unavailable';}finally{qaeSandboxMusicBusy=false;}
+ try{status.textContent='Verifying Premium sandbox payment…';await qaeCheckSandboxExport('aura_passport',account,epoch);status.textContent='Preparing 10-minute meditation…';const audio=await qaePrepareCompressedMusic();if(account!==qaeAccountId||epoch!==qaeAccessEpoch)throw Error('Account changed');qaeSaveExport(audio.blob,'TEST-Quantum-Dhyana-10-Minute.'+audio.extension);status.textContent='Test '+audio.extension.toUpperCase()+' download requested ('+(audio.blob.size/1000000).toFixed(1)+' MB). Open in your music player.';}catch(e){status.textContent=e.message||'Test export unavailable';}finally{qaeSandboxMusicBusy=false;}
 }
 function downloadNeoYantra(){if(!qaeVerifiedPremium()){showPassportOffer();return;}
  const svg=$('neosvg');if(!svg)return;const data=new XMLSerializer().serializeToString(svg),blob=new Blob([data],{type:'image/svg+xml'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='quantum-aura-personal-neo-yantra.svg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)
@@ -780,16 +786,18 @@ function qaePlayMusicPreview(){
  }catch(e){console.error('QAE preview generation:',e);say('Unable to prepare music. Tap preview to retry.','संगीत तैयार नहीं हुआ। फिर दबाएँ।','Music taiyar nahi hua. Dobara tap karein.');}
 }
 
-function qaeDownloadMusic(statusId,personal=false){
+async function qaeDownloadMusic(statusId,personal=false){
  if(!qaeVerifiedPremium()){showPassportOffer();return;}
  if(qaeDownloadBusy)return;
  const status=document.getElementById(statusId),hi=L==='dev',roman=L==='hi',say=(en,dev,lat)=>{if(status)status.textContent=hi?dev:roman?lat:en;};
  qaeDownloadBusy=true;
  try{
   qaeStopMusicPreview();qaeStopOtherAudioForMusic();
-  if(!qaeMusicDownloadBlob){const wav=qaeBuildDownloadWav();qaeMusicDownloadBlob=new Blob([wav.header,wav.pcm],{type:'audio/wav'});}
-  const url=URL.createObjectURL(qaeMusicDownloadBlob),a=document.createElement('a');a.href=url;a.download='Quantum-Dhyana-10-Minute-Meditation.wav';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);
-  say('Download requested. Open the WAV file in your phone’s music player.','डाउनलोड अनुरोध भेजा गया। WAV फ़ाइल अपने फ़ोन के म्यूज़िक प्लेयर में खोलें।','Download request bhej di. WAV file phone ke music player mein kholein.');
+  const account=qaeAccountId,epoch=qaeAccessEpoch;say('Preparing audio download…','ऑडियो तैयार हो रहा है…','Audio taiyar ho raha hai…');
+  if(!qaeMusicDownloadBlob)qaeMusicDownloadBlob=await qaePrepareCompressedMusic();
+  if(account!==qaeAccountId||epoch!==qaeAccessEpoch||!qaeVerifiedPremium())throw Error('Account changed');
+  qaeSaveExport(qaeMusicDownloadBlob.blob,'Quantum-Dhyana-10-Minute-Meditation.'+qaeMusicDownloadBlob.extension);
+  say('Audio download requested. Open it in your music player.','ऑडियो डाउनलोड अनुरोध भेजा गया। म्यूज़िक प्लेयर में खोलें।','Audio download request bhej di. Music player mein kholein.');
  }catch(e){say('Unable to prepare the download. Try again in Chrome.','डाउनलोड तैयार नहीं हो सका। Chrome में फिर प्रयास करें।','Download taiyar nahi hua. Chrome mein phir try karein.');}
  finally{qaeDownloadBusy=false;}
 }
